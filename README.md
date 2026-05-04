@@ -3,6 +3,8 @@
 Источник правды по визуальной части бренда «Кожа Мебель».
 Сюда возвращаемся, отсюда же кормим Claude Design (`claude.ai/design`).
 
+**GitHub:** https://github.com/trewass/kozha-mebel-design-system (публичный)
+
 ---
 
 ## Что внутри
