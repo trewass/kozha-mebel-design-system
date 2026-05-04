@@ -1,0 +1,200 @@
+/* ===== Brand foundation for print materials ===== */
+/* Используется всеми файлами в print/ — палитра, шрифты, @page, утилиты тиснения */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+
+:root {
+  /* ----- Палитра (синхронизирована с kp-zavadenko.html) ----- */
+  --bg:          #F4EFE6;  /* кремовый — основной фон листов */
+  --bg-warm:     #EDE5D4;  /* тёплый акцент */
+  --bg-ink:      #1B1813;  /* тёмный шоколад — фон визитки/обложки */
+  --card:        #FFFFFF;
+  --ink:         #1B1813;  /* основной текст */
+  --ink-2:       #3B3530;
+  --muted:       #7A7066;
+  --muted-light: #B0A698;
+
+  /* ----- Золото ----- */
+  --gold:        #B8985E;  /* базовое золото = цвет фольги */
+  --gold-soft:   #D8C9A4;  /* блик */
+  --gold-deep:   #8B7340;  /* тень тиснения */
+
+  /* ----- Линии ----- */
+  --rule:        #D8CFBE;
+  --rule-soft:   #E8E1D2;
+}
+
+/* ===== Reset ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #E8E2D5;            /* фон вокруг листа в превью */
+}
+
+body {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 11pt;
+  line-height: 1.55;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+/* ===== Типографика ===== */
+h1, h2, h3, h4, h5 {
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.005em;
+  color: var(--ink);
+}
+
+h1 { font-size: 38pt; line-height: 1.05; letter-spacing: -.02em; }
+h2 { font-size: 22pt; line-height: 1.15; letter-spacing: -.012em; }
+h3 { font-size: 14pt; line-height: 1.25; }
+h4 { font-size: 11pt; line-height: 1.35; font-weight: 500; }
+
+.serif         { font-family: 'Lora', Georgia, serif; }
+.serif-italic  { font-family: 'Lora', Georgia, serif; font-style: italic; font-weight: 400; }
+.mono          { font-family: 'JetBrains Mono', ui-monospace, monospace; font-feature-settings: "tnum"; }
+
+.kicker {
+  font-family: 'Manrope', sans-serif;
+  font-size: 8pt;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.muted { color: var(--muted); }
+.gold  { color: var(--gold); }
+
+/* ===== @page правила ===== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+/* ===== Базовый "лист" — для одностраничных макетов ===== */
+.sheet {
+  width: 210mm;
+  height: 297mm;                      /* фиксированная высота — лист точно в A4 */
+  margin: 8mm auto;
+  padding: 14mm 16mm 14mm 16mm;       /* компактные поля — больше воздуха для контента */
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;                   /* что не влезло — режется (превью даст видеть проблему) */
+  box-shadow: 0 6px 28px rgba(0,0,0,0.10);
+  page-break-after: always;
+}
+.sheet:last-child { page-break-after: auto; }
+
+.sheet--dark {
+  background: var(--bg-ink);
+  color: #FFF8EC;
+}
+.sheet--dark h1, .sheet--dark h2, .sheet--dark h3, .sheet--dark h4 { color: #FFF8EC; }
+.sheet--dark .muted { color: #B0A698; }
+
+@media print {
+  html, body { background: #fff; }
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+  }
+  .sheet:last-child { page-break-after: auto; }
+}
+
+/* ===== Эмуляция тиснения золотой фольгой =====
+   На экране — градиент даёт «бликовый» эффект.
+   В печати — «плоское» золото (градиенты на принтере выглядят грязно). */
+.foil {
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 45%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--gold);
+}
+@media print {
+  .foil {
+    background: none;
+    -webkit-text-fill-color: var(--gold);
+    color: var(--gold);
+  }
+}
+
+/* Декоративный штамп-метка (правый верхний угол) — компактный, не пересекается с шапкой */
+.foil-stamp {
+  position: absolute;
+  top: 8mm;
+  right: 8mm;
+  width: 14mm;
+  height: 14mm;
+  display: block;
+  z-index: 2;
+}
+.foil-stamp svg { width: 100%; height: 100%; }
+
+/* ===== Логотип ===== */
+.lockup {
+  font-family: 'Lora', serif;
+  font-size: 13pt;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.lockup .div {
+  display: inline-block;
+  margin: 0 5px;
+  color: var(--gold);
+}
+.sheet--dark .lockup { color: #FFF8EC; }
+
+/* ===== Утилиты ===== */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 14pt 0;
+}
+.rule--gold {
+  border-top: 1px solid var(--gold);
+  opacity: 0.55;
+}
+.rule--soft {
+  border-top: 1px solid var(--rule-soft);
+}
+
+.roman {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 32pt;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0;
+}
+
+.tnum { font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
+
+/* ===== Печатные размеры ===== */
+.page-A4 { width: 210mm; min-height: 297mm; }
+
+/* Карточка-визитка 90×50 (евростандарт) */
+.business-card {
+  width: 90mm;
+  height: 50mm;
+  position: relative;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+
+@media print {
+  /* На печати визитки лежат по 10 шт. на A4 — но это задача типографии, не наша */
+}

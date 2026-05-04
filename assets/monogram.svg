@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Кожа Мебель">
+  <title>Кожа·Мебель — монограмма</title>
+
+  <!-- Внешнее кольцо -->
+  <circle cx="100" cy="100" r="86" fill="none" stroke="#B8985E" stroke-width="1.2"/>
+
+  <!-- Тонкое внутреннее кольцо для глубины -->
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#B8985E" stroke-width="0.3" opacity="0.55"/>
+
+  <!-- Декоративные точки сверху и снизу -->
+  <circle cx="100" cy="38" r="1.8" fill="#B8985E"/>
+  <circle cx="100" cy="162" r="1.8" fill="#B8985E"/>
+
+  <!-- Боковые точки-маркеры (как на компасных розах) -->
+  <circle cx="38" cy="100" r="1.2" fill="#B8985E" opacity="0.7"/>
+  <circle cx="162" cy="100" r="1.2" fill="#B8985E" opacity="0.7"/>
+
+  <!-- Центральная буква К в гарнитуре Lora -->
+  <text x="100" y="128"
+        font-family="Lora, 'Times New Roman', Georgia, serif"
+        font-size="98"
+        font-weight="400"
+        fill="#B8985E"
+        text-anchor="middle"
+        letter-spacing="-0.02em">К</text>
+</svg>

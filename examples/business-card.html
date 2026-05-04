@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Визитка · Кожа·Мебель</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="_brand.css">
+<style>
+/* Превью: две карточки рядом на сером фоне (как в типографии) */
+html, body { background: #2A2724; }
+
+.bc-stage {
+  display: flex;
+  gap: 14mm;
+  justify-content: center;
+  padding: 18mm 10mm;
+  flex-wrap: wrap;
+  min-height: 100vh;
+  align-items: center;
+}
+
+.business-card {
+  width: 90mm;
+  height: 50mm;
+  background: #0F0D0A;             /* чуть глубже, чем --bg-ink — соответствует «чёрному матовому» картону */
+  color: #E9DCB8;
+  position: relative;
+  overflow: hidden;
+  page-break-inside: avoid;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.55), 0 0 0 0.3mm rgba(184,152,94,0.08);
+  border-radius: 0.6mm;            /* тончайшее скругление как у настоящей бумаги */
+}
+
+/* Лицо — только lockup, центр, как MIDAS HOME */
+.bc-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6mm;
+  position: relative;
+}
+.bc-front .lockup-big {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 17pt;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  /* Эмуляция фольги: лёгкий блик слева→справа */
+  background: linear-gradient(110deg, #D8C9A4 0%, #C9A968 35%, #B8985E 55%, #8B7340 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.05;
+}
+.bc-front .lockup-big .div {
+  display: inline-block;
+  margin: 0 0.45em;
+}
+.bc-front .tagline {
+  margin-top: 4mm;
+  font-family: 'Manrope', sans-serif;
+  font-size: 7pt;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.75;
+  font-weight: 500;
+  background: linear-gradient(110deg, #D8C9A4 0%, #B8985E 50%, #8B7340 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Оборот — двухколоночный как MIDAS HOME */
+.bc-back {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5mm;
+  align-items: center;
+  padding: 5mm 5mm 5mm 6mm;
+}
+.bc-back .name-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+.bc-back .name {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11pt;
+  font-weight: 500;
+  color: #E9DCB8;
+  line-height: 1.15;
+  letter-spacing: -.005em;
+}
+.bc-back .name .surname { font-weight: 600; }
+.bc-back .role {
+  font-family: 'Manrope', sans-serif;
+  font-size: 6.5pt;
+  color: var(--gold);
+  letter-spacing: .12em;
+  text-transform: lowercase;
+  margin-bottom: 2mm;
+  font-weight: 400;
+  opacity: 0.78;
+}
+.bc-back ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bc-back li {
+  font-family: 'Manrope', sans-serif;
+  font-size: 6.8pt;
+  color: var(--gold);
+  letter-spacing: .01em;
+  display: grid;
+  grid-template-columns: 4mm 1fr;
+  gap: 0;
+  align-items: center;
+  margin-bottom: 1.4mm;
+  line-height: 1.3;
+}
+.bc-back li svg {
+  width: 2.6mm; height: 2.6mm;
+  display: block;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
+.bc-back li span { color: #E9DCB8; }
+
+/* QR-блок справа — стилизованный как у MIDAS HOME (золото на чёрном) */
+.bc-back .qr {
+  width: 22mm;
+  height: 22mm;
+  background:
+    /* Имитация QR-кода: сетка случайных точек.
+       Реальный QR клиент сгенерирует под свою ссылку — это плейсхолдер. */
+    radial-gradient(var(--gold) 1px, transparent 1.2px) 0 0/2mm 2mm,
+    radial-gradient(var(--gold) 1px, transparent 1.2px) 1mm 1mm/2mm 2mm;
+  background-color: transparent;
+  position: relative;
+  opacity: 0.92;
+}
+.bc-back .qr::before, .bc-back .qr::after {
+  content: "";
+  position: absolute;
+  width: 5mm; height: 5mm;
+  border: 1.2mm solid var(--gold);
+}
+.bc-back .qr::before { top: 0; left: 0; }
+.bc-back .qr::after { top: 0; right: 0; }
+.bc-back .qr-bottom-left {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 5mm; height: 5mm;
+  border: 1.2mm solid var(--gold);
+}
+
+/* Подпись под двумя визитками */
+.bc-caption {
+  width: 100%;
+  text-align: center;
+  font-family: 'Manrope', sans-serif;
+  font-size: 9pt;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #7A7066;
+  margin-top: 2mm;
+}
+.bc-pair { display: flex; gap: 14mm; }
+
+/* Печать — A4 с обеими сторонами на листе (для предпросмотра/PDF/welcome-kit).
+   Для типографии — открывать с ?cut=1, тогда @page становится 90×50 мм. */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { background: #FFF; margin: 0; padding: 0; }
+  .bc-stage {
+    width: 210mm; height: 297mm;
+    padding: 0; min-height: auto;
+    background: #FFF;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0;
+  }
+  .bc-pair-wrap { display: flex; flex-direction: column; gap: 8mm; align-items: center; }
+  .bc-pair { display: flex; gap: 12mm; }
+  .business-card {
+    box-shadow: 0 0.6mm 2mm rgba(0,0,0,0.25);
+    border-radius: 0.6mm;
+  }
+  .bc-caption {
+    color: #7A7066;
+    font-family: 'Manrope', sans-serif;
+    font-size: 7.5pt; letter-spacing: .2em; text-transform: uppercase;
+  }
+}
+
+/* Production-режим для типографии: открыть с URL ?cut=1 */
+body.cut-mode .bc-stage { padding: 0; min-height: auto; flex-wrap: nowrap; }
+body.cut-mode .bc-caption, body.cut-mode .bc-pair-wrap-caption { display: none; }
+@media print {
+  body.cut-mode { background: #FFF; }
+  body.cut-mode .bc-stage {
+    width: 90mm; height: auto; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  }
+  body.cut-mode .bc-pair-wrap { gap: 0; align-items: stretch; }
+  body.cut-mode .bc-pair { flex-direction: column; gap: 0; }
+  body.cut-mode .business-card { page-break-after: always; box-shadow: none; border-radius: 0; }
+  body.cut-mode .business-card:last-child { page-break-after: auto; }
+}
+@page :cut { size: 90mm 50mm; margin: 0; }
+</style>
+</head>
+<body>
+<script>
+  // ?cut=1 → переключение в режим типографской высечки 90×50 мм
+  if (location.search.includes('cut')) document.body.classList.add('cut-mode');
+</script>
+
+<div class="bc-stage">
+  <div class="bc-pair-wrap" style="display:flex;flex-direction:column;gap:8mm;align-items:center;">
+
+    <div class="bc-pair">
+      <!-- Лицо -->
+      <div class="business-card bc-front">
+        <div class="lockup-big">Кожа<span class="div">·</span>Мебель</div>
+        <div class="tagline">Кухни на заказ</div>
+      </div>
+
+      <!-- Оборот -->
+      <div class="business-card bc-back">
+        <div class="name-block">
+          <div class="name">
+            Шатара<br>
+            <span class="surname">Александр</span>
+          </div>
+          <div class="role">основатель · дизайнер</div>
+          <ul>
+            <li>
+              <!-- pin icon -->
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+              <span>г. Барнаул</span>
+            </li>
+            <li>
+              <!-- phone -->
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>
+              </svg>
+              <span>+7&nbsp;XXX&nbsp;XXX&nbsp;XX&nbsp;XX</span>
+            </li>
+            <li>
+              <!-- mail -->
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+                <path d="M3 7l9 6 9-6"/>
+              </svg>
+              <span>info@kozha-mebel.ru</span>
+            </li>
+            <li>
+              <!-- globe -->
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
+              </svg>
+              <span>kozha-mebel.ru</span>
+            </li>
+          </ul>
+        </div>
+        <div class="qr" aria-label="QR-код">
+          <div class="qr-bottom-left"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bc-caption">Лицо · Оборот · 90 × 50 мм</div>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Лист КП · печатная версия · Кожа·Мебель</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="_brand.css">
+<style>
+/* ===== KP-лист — тёмный, как в оригинальном референсе ===== */
+.kp-sheet {
+  background: #0F0D0A;                 /* matte black, чуть глубже #1B1813 */
+  color: #E9DCB8;                       /* кремовый */
+  display: flex;
+  flex-direction: column;
+  padding: 13mm 15mm 11mm;
+}
+
+/* — Штамп для тёмного фона (тот же монограмма-svg) — */
+.kp-sheet .foil-stamp { top: 7mm; right: 7mm; width: 13mm; height: 13mm; opacity: 0.95; }
+
+/* — Шапка — */
+.kp-header {
+  display: flex;
+  align-items: baseline;
+  padding-bottom: 4mm;
+  border-bottom: 1px solid rgba(184,152,94,0.25);
+  margin-bottom: 6mm;
+}
+.kp-header .lockup {
+  font-family: 'Lora', serif;
+  font-size: 10pt;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.kp-header .lockup .div { color: var(--gold); margin: 0 4px; }
+.kp-header .tag {
+  margin-left: 6mm;
+  font-family: 'Manrope', sans-serif;
+  font-size: 7pt;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.6;
+  font-weight: 500;
+}
+
+/* — Обложка — */
+.kp-cover { margin-bottom: 7mm; }
+.kp-cover .kicker { color: var(--gold); margin-bottom: 4mm; font-size: 8pt; }
+.kp-cover h1 {
+  font-family: 'Lora', serif;
+  font-size: 38pt;
+  line-height: 1.0;
+  letter-spacing: -.022em;
+  font-weight: 400;
+  color: #FFF8EC;
+}
+.kp-cover .lead {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  color: #C9BFA6;
+  max-width: 130mm;
+  margin-top: 4mm;
+}
+
+/* — Мета — */
+.kp-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6mm;
+  margin-bottom: 6mm;
+  padding: 4mm 0;
+  border-top: 1px solid rgba(184,152,94,0.18);
+  border-bottom: 1px solid rgba(184,152,94,0.18);
+}
+.kp-meta .cell .k {
+  font-family: 'Manrope', sans-serif;
+  font-size: 7pt;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+  margin-bottom: 1mm;
+}
+.kp-meta .cell .v {
+  font-family: 'Lora', serif;
+  font-size: 11pt;
+  color: #FFF8EC;
+}
+
+/* — Варианты — */
+.variants { flex: 1; }
+
+.variant {
+  display: grid;
+  grid-template-columns: 12mm 1fr 38mm;
+  gap: 5mm;
+  padding: 4.5mm 0;
+  border-top: 1px solid rgba(184,152,94,0.18);
+  align-items: start;
+  page-break-inside: avoid;
+}
+.variant:last-child { border-bottom: 1px solid rgba(184,152,94,0.18); }
+
+.variant .roman {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 24pt;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1;
+  padding-top: 0.5mm;
+}
+
+.variant .body h3 {
+  font-family: 'Lora', serif;
+  font-size: 13pt;
+  line-height: 1.1;
+  letter-spacing: -.005em;
+  color: #FFF8EC;
+  margin-bottom: 0.5mm;
+}
+.variant .body .tag {
+  font-family: 'Manrope', sans-serif;
+  font-size: 6.8pt;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2mm;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.variant .body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 8.6pt;
+  line-height: 1.4;
+  color: #C9BFA6;
+}
+.variant .body li {
+  position: relative;
+  padding-left: 4mm;
+  margin-bottom: 0.4mm;
+}
+.variant .body li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 5px;
+  width: 5px; height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.variant .price {
+  text-align: right;
+  font-family: 'Manrope', sans-serif;
+}
+.variant .price .amount {
+  font-family: 'Manrope', sans-serif;
+  font-size: 16pt;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: -.01em;
+  font-feature-settings: "tnum";
+}
+.variant .price .unit {
+  font-size: 6.5pt;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.55;
+  margin-top: 0.5mm;
+}
+
+/* — Подвал — */
+.kp-footer {
+  margin-top: 5mm;
+  padding-top: 4mm;
+  border-top: 1px solid rgba(184,152,94,0.18);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm;
+  font-size: 7.5pt;
+  color: #B0A698;
+  line-height: 1.5;
+}
+.kp-footer .col h5 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 6.5pt;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5mm;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.kp-footer .col p { font-size: 8pt; color: #C9BFA6; }
+.kp-footer .col .name {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 10pt;
+  color: #FFF8EC;
+  margin-bottom: 1mm;
+}
+
+.signature-line {
+  margin-top: 3mm;
+  padding-top: 2.5mm;
+  border-top: 1px solid rgba(184,152,94,0.12);
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.5pt;
+  color: var(--gold);
+  opacity: 0.55;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-family: 'Manrope', sans-serif;
+}
+
+@media print {
+  html, body { background: #fff; }
+}
+</style>
+</head>
+<body>
+
+<section class="sheet kp-sheet">
+
+  <div class="foil-stamp" aria-hidden="true">
+    <object type="image/svg+xml" data="../assets/brand/monogram.svg" style="width:100%;height:100%;pointer-events:none;"></object>
+  </div>
+
+  <header class="kp-header">
+    <span class="lockup">Кожа<span class="div">·</span>Мебель</span>
+    <span class="tag">Кухни на заказ</span>
+  </header>
+
+  <section class="kp-cover">
+    <div class="kicker">Коммерческое предложение · № 2026-0428-001</div>
+    <h1>Иван Петров</h1>
+    <p class="lead">
+      Мы подготовили четыре варианта комплектации — от&nbsp;простого
+      и&nbsp;надёжного к&nbsp;более премиальному. Каждый собран
+      из&nbsp;материалов и&nbsp;фурнитуры, с&nbsp;которыми работаем
+      ежедневно. Цены указаны под&nbsp;ключ.
+    </p>
+  </section>
+
+  <section class="kp-meta">
+    <div class="cell">
+      <div class="k">Объект</div>
+      <div class="v">2-комн., 56 м²</div>
+    </div>
+    <div class="cell">
+      <div class="k">Площадь кухни</div>
+      <div class="v">8.4 м²</div>
+    </div>
+    <div class="cell">
+      <div class="k">Дата</div>
+      <div class="v">28 апреля 2026</div>
+    </div>
+  </section>
+
+  <section class="variants">
+
+    <article class="variant">
+      <div class="roman">I</div>
+      <div class="body">
+        <h3>Вариант 1</h3>
+        <div class="tag">Бюджетная классика</div>
+        <ul>
+          <li>Декоративные фасады АГТ — большой выбор матовых и глянцевых цветов</li>
+          <li>Надёжная отечественная фурнитура — петли и направляющие</li>
+          <li>Пластиковая столешница и кромка в&nbsp;цвет фасада</li>
+          <li>Влагостойкий корпус, ежедневная нагрузка</li>
+        </ul>
+      </div>
+      <div class="price">
+        <div class="amount tnum">829&nbsp;648&nbsp;₽</div>
+        <div class="unit">под ключ</div>
+      </div>
+    </article>
+
+    <article class="variant">
+      <div class="roman">II</div>
+      <div class="body">
+        <h3>Вариант 2</h3>
+        <div class="tag">Стильный комфорт</div>
+        <ul>
+          <li>Фасады АГТ или Ferterstein суперматт — две премиальные фактуры</li>
+          <li>Австрийская фурнитура Blum — петли и&nbsp;доводчики, гарантия 2&nbsp;года</li>
+          <li>Каменная столешница со&nbsp;скрытым швом</li>
+          <li>Корпус Egger увеличенной плотности</li>
+        </ul>
+      </div>
+      <div class="price">
+        <div class="amount tnum">876&nbsp;284&nbsp;₽</div>
+        <div class="unit">под ключ</div>
+      </div>
+    </article>
+
+    <article class="variant">
+      <div class="roman">III</div>
+      <div class="body">
+        <h3>Вариант 3</h3>
+        <div class="tag">Бизнес-уровень</div>
+        <ul>
+          <li>Крашеные фасады MDF — любой цвет по&nbsp;палитре RAL</li>
+          <li>Лучшая комплектация Blum — петли, ящики, мягкие доводчики</li>
+          <li>Столешница из&nbsp;акрилового камня с&nbsp;цельной кромкой</li>
+          <li>Профиль Gola — открывание без&nbsp;видимых ручек</li>
+        </ul>
+      </div>
+      <div class="price">
+        <div class="amount tnum">969&nbsp;262&nbsp;₽</div>
+        <div class="unit">под ключ</div>
+      </div>
+    </article>
+
+    <article class="variant">
+      <div class="roman">IV</div>
+      <div class="body">
+        <h3>Вариант 4</h3>
+        <div class="tag">Авторский мастер-класс</div>
+        <ul>
+          <li>Шпонированные фасады Eterno — высочайшая прочность и&nbsp;фактура</li>
+          <li>Кварцевая столешница Vicostone — выбор из&nbsp;80&nbsp;фактур</li>
+          <li>Top-line европейская фурнитура — бесшумное демпфирование</li>
+          <li>Скрытые ящики, цоколь и&nbsp;интегрированная подсветка</li>
+        </ul>
+      </div>
+      <div class="price">
+        <div class="amount tnum">1&nbsp;109&nbsp;624&nbsp;₽</div>
+        <div class="unit">под ключ</div>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="kp-footer">
+    <div class="col">
+      <h5>Дизайнер проекта</h5>
+      <p class="name">Александр Шатара</p>
+      <p>+7&nbsp;XXX&nbsp;XXX&nbsp;XX&nbsp;XX · @kozha_mebel</p>
+    </div>
+    <div class="col">
+      <h5>Условия</h5>
+      <p>Срок изготовления — 30&nbsp;рабочих дней.<br>
+        Гарантия 5&nbsp;лет на&nbsp;корпус и&nbsp;фурнитуру. НДС&nbsp;5%&nbsp;включён.</p>
+    </div>
+  </footer>
+
+  <div class="signature-line">
+    <span>Кожа · Мебель — кухни на заказ</span>
+    <span>kozha-mebel.ru</span>
+  </div>
+
+</section>
+
+</body>
+</html>
